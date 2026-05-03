@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arabic Dict">
+<title>Arabic Kuwaiti Dictionary</title>
+<style>
+body{margin:0;background:#0b0b0f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{position:sticky;top:0;background:#111118;padding:18px;border-bottom:1px solid #2b2b35;z-index:5}
+h1{font-size:22px;margin:0 0 5px}.sub{color:#aaa;font-size:13px;margin-bottom:14px}
+input{width:100%;font-size:17px;padding:14px;border-radius:14px;border:1px solid #333;background:#1b1b24;color:#fff;box-sizing:border-box}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;background:#0b0b0f}
+.tab{border:1px solid #333;background:#1b1b24;color:#fff;padding:9px 13px;border-radius:999px;white-space:nowrap;font-size:14px}
+.tab.on{background:#e50914;border-color:#e50914}
+main{padding:10px 18px 30px}
+.card{background:#171720;border:1px solid #2b2b35;border-radius:18px;padding:14px;margin-bottom:12px}
+.cat{color:#e50914;font-size:12px;font-weight:700;text-transform:uppercase}
+.en{font-size:22px;font-weight:800;margin:8px 0 12px}
+.box{background:#22222c;border-radius:12px;padding:10px;margin:8px 0}
+.label{color:#aaa;font-size:12px;margin-bottom:4px}.value{font-size:18px;font-weight:800;text-align:right;direction:rtl;user-select:text;-webkit-user-select:text}
+.note{color:#aaa;font-size:12px;line-height:1.45;margin-top:10px}
+.empty{text-align:center;color:#aaa;padding:40px}
+</style>
+</head>
+<body>
+<header>
+<h1>Arabic Dictionary</h1>
+<div class="sub">English • Standard Arabic • Kuwaiti Arabic</div>
+<input id="q" type="search" placeholder="Search: water / ماء / ماي">
+</header>
+<div id="tabs" class="tabs"></div>
+<main id="list"></main>
+<script>
+var words=[
+['Basic','Hello','مرحباً','هلا'],['Basic','Goodbye','وداعاً','مع السلامة'],['Basic','Yes','نعم','إي'],['Basic','No','لا','لا'],['Basic','Please','رجاءً','تكفى'],['Basic','Thanks','شكراً','مشكور'],['Basic','Sorry','آسف','آسف'],['Basic','Okay','حسناً','تمام'],['Basic','Maybe','ربما','يمكن'],['Basic','Now','الآن','الحين'],
+['People','Man','رجل','ريال'],['People','Woman','امرأة','مرة'],['People','Boy','ولد','ولد'],['People','Girl','فتاة','بنت'],['People','Child','طفل','ياهل'],['People','Father','أب','أبو'],['People','Mother','أم','أم'],['People','Brother','أخ','أخو'],['People','Sister','أخت','أخت'],['People','Friend','صديق','رفيج'],
+['Family','Family','عائلة','أهل'],['Family','Son','ابن','ولد'],['Family','Daughter','ابنة','بنت'],['Family','Husband','زوج','ريّل'],['Family','Wife','زوجة','مرة'],['Family','Grandfather','جد','يد'],['Family','Grandmother','جدة','يدة'],
+['Home','House','منزل','بيت'],['Home','Room','غرفة','دار'],['Home','Door','باب','باب'],['Home','Window','نافذة','دريشة'],['Home','Kitchen','مطبخ','مطبخ'],['Home','Bathroom','حمام','حمام'],['Home','Bed','سرير','فراش'],['Home','Chair','كرسي','كرسي'],['Home','Table','طاولة','طاولة'],['Home','Key','مفتاح','مفتاح'],
+['Food','Food','طعام','أكل'],['Food','Water','ماء','ماي'],['Food','Bread','خبز','خبز'],['Food','Rice','أرز','عيش'],['Food','Meat','لحم','لحم'],['Food','Chicken','دجاج','دياي'],['Food','Fish','سمك','سمچ'],['Food','Milk','حليب','حليب'],['Food','Tea','شاي','چاي'],['Food','Coffee','قهوة','قهوة'],
+['Body','Head','رأس','راس'],['Body','Eye','عين','عين'],['Body','Ear','أذن','إذن'],['Body','Nose','أنف','خشم'],['Body','Mouth','فم','حلچ'],['Body','Hand','يد','إيد'],['Body','Leg','ساق','ريل'],['Body','Foot','قدم','قدم'],['Body','Heart','قلب','قلب'],['Body','Back','ظهر','ظهر'],
+['Places','School','مدرسة','مدرسة'],['Places','Hospital','مستشفى','مستشفى'],['Places','Market','سوق','سوق'],['Places','Mosque','مسجد','مسيد'],['Places','Street','شارع','شارع'],['Places','Beach','شاطئ','بحر'],['Places','Airport','مطار','مطار'],['Places','Office','مكتب','مكتب'],['Places','Shop','متجر','محل'],['Places','Car','سيارة','سيارة'],
+['Time','Day','يوم','يوم'],['Time','Night','ليل','ليل'],['Time','Morning','صباح','صبح'],['Time','Evening','مساء','مسا'],['Time','Today','اليوم','اليوم'],['Time','Tomorrow','غداً','باجر'],['Time','Yesterday','أمس','أمس'],['Time','Week','أسبوع','أسبوع'],['Time','Month','شهر','شهر'],['Time','Year','سنة','سنة'],
+['Verbs','Go','اذهب','روح'],['Verbs','Come','تعال','تعال'],['Verbs','Eat','كُل','اكل'],['Verbs','Drink','اشرب','اشرب'],['Verbs','Sleep','نم','نام'],['Verbs','See','انظر','شوف'],['Verbs','Hear','اسمع','اسمع'],['Verbs','Speak','تحدث','تكلم'],['Verbs','Wait','انتظر','نطر'],['Verbs','Take','خذ','اخذ'],
+['Adjectives','Big','كبير','عود'],['Adjectives','Small','صغير','صغير'],['Adjectives','Good','جيد','زين'],['Adjectives','Bad','سيئ','مو زين'],['Adjectives','Beautiful','جميل','حلو'],['Adjectives','Hot','حار','حار'],['Adjectives','Cold','بارد','بارد'],['Adjectives','Fast','سريع','سريع'],['Adjectives','Slow','بطيء','بطيء'],['Adjectives','New','جديد','يديد'],
+['Colors','White','أبيض','أبيض'],['Colors','Black','أسود','أسود'],['Colors','Red','أحمر','أحمر'],['Colors','Blue','أزرق','أزرق'],['Colors','Green','أخضر','أخضر'],['Colors','Yellow','أصفر','أصفر'],['Colors','Orange','برتقالي','برتقالي'],['Colors','Purple','بنفسجي','بنفسجي'],['Colors','Brown','بني','بني'],['Colors','Gray','رمادي','رصاصي'],
+['Questions','What','ماذا','شنو'],['Questions','Where','أين','وين'],['Questions','When','متى','متى'],['Questions','Who','من','منو'],['Questions','Why','لماذا','ليش'],['Questions','How','كيف','شلون'],['Questions','Howmuch','كم','جم']
+];
+var current='All';
+var cats=['All']; words.forEach(function(w){if(cats.indexOf(w[0])<0)cats.push(w[0])});
+function drawTabs(){document.getElementById('tabs').innerHTML=cats.map(function(c){return '<button class="tab '+(c===current?'on':'')+'" onclick="current=\''+c+'\';drawTabs();draw()">'+c+'</button>'}).join('')}
+function draw(){var q=document.getElementById('q').value.toLowerCase().trim();var out='';var count=0;words.forEach(function(w){var hay=(w[0]+' '+w[1]+' '+w[2]+' '+w[3]).toLowerCase();if((current==='All'||w[0]===current)&&(!q||hay.indexOf(q)>-1)){count++;out+='<div class="card"><div class="cat">'+w[0]+'</div><div class="en">'+w[1]+'</div><div class="box"><div class="label">Standard Arabic</div><div class="value">'+w[2]+'</div></div><div class="box"><div class="label">Kuwaiti Arabic</div><div class="value">'+w[3]+'</div></div><div class="note">Hold the Arabic word to select and copy.</div></div>'}});
+document.getElementById('list').innerHTML=count?out:'<div class="empty">No result found</div>'}
+document.getElementById('q').addEventListener('input',draw);drawTabs();draw();
+</script>
+</body>
+</html>
